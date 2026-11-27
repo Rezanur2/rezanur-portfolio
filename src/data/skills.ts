@@ -19,6 +19,8 @@ export const skillCategories: SkillCategory[] = [
       "Next.js",
       "TypeScript",
       "Tailwind CSS",
+      "ShadCN UI",
+      "Framer Motion",
     ],
   },
   {
@@ -27,7 +29,7 @@ export const skillCategories: SkillCategory[] = [
       "Server-side REST APIs, database queries, and business logic applied in full-stack projects.",
     status: "Project experience",
     icon: "database",
-    items: ["Node.js", "Express.js", "MongoDB", "REST APIs"],
+    items: ["Node.js", "Express.js", "MongoDB", "REST APIs", "Stripe Webhooks"],
   },
   {
     title: "Application patterns",
@@ -53,8 +55,9 @@ export const skillCategories: SkillCategory[] = [
       "Email/password authentication",
       "Google OAuth",
       "JWT verification (JWKS)",
+      "Role-based access control",
     ],
-    note: "All authentication flows and token verification patterns listed above are implemented in Book Nook, Bazar Dor, and Bangla News 24.",
+    note: "All authentication flows and token verification patterns listed above are implemented across WedPlan, Book Nook, Bazar Dor, and Bangla News 24.",
   },
   {
     title: "Tools & Deployment",

@@ -25,6 +25,9 @@ export default function Home() {
       "Next.js",
       "TypeScript",
       "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
     ],
   };
 

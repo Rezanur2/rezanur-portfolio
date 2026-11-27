@@ -39,6 +39,7 @@ export interface Project {
   image: string;
   imageAlt: string;
   liveUrl: string;
+  liveApiUrl?: string;
   githubUrl: string;
   githubServerUrl?: string;
   overview: string[];

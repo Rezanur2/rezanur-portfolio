@@ -84,8 +84,9 @@ export function About() {
                   <span className="font-medium text-foreground">Express</span>,
                   and{" "}
                   <span className="font-medium text-foreground">MongoDB</span> in
-                  projects like Book Nook, I am now focused on deepening my
-                  backend architecture knowledge and writing clean, reliable code.
+                  projects like WedPlan and Book Nook, I am now focused on
+                  deepening my backend architecture knowledge and writing clean,
+                  reliable code.
                 </p>
               </Reveal>
               <Reveal delay={0.08}>

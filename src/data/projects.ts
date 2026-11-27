@@ -2,10 +2,90 @@ import type { Project } from "@/types/portfolio";
 
 /**
  * Project content is based on the public repositories and live sites
- * inspected in October 2026. Keep descriptions factual and update them
+ * inspected in 2026. Keep descriptions factual and update them
  * if a project changes.
  */
 export const projects: Project[] = [
+  {
+    slug: "wedplan",
+    name: "WedPlan",
+    tagline:
+      "Curated wedding planning, validated bookings, and vendor memberships.",
+    summary:
+      "A full-stack, role-based wedding planning platform connecting Couples (Customers), Vendors, and Admins with service discovery, validated booking workflows, admin moderation, and verified Stripe monthly Premium subscriptions.",
+    category: "Full-Stack Wedding Planning Platform",
+    projectType: "Full-stack web application",
+    role: "Full-stack design and development",
+    tech: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Express.js 5",
+      "Node.js",
+      "MongoDB",
+      "Better Auth",
+      "JWT (JWKS / jose)",
+      "Stripe",
+      "Tailwind CSS v4",
+      "ShadCN UI",
+      "Framer Motion",
+      "ImgBB",
+    ],
+    image: "/images/projects/wedplan.png",
+    imageAlt:
+      "Preview of the WedPlan wedding planning platform homepage featuring hero search and curated service discovery",
+    liveUrl: "https://wedplan-client-cyan.vercel.app",
+    liveApiUrl: "https://wedplan-server-orpin.vercel.app",
+    githubUrl: "https://github.com/Rezanur2/wedplan-client",
+    githubServerUrl: "https://github.com/Rezanur2/wedplan-server",
+    overview: [
+      "WedPlan is a full-stack, role-based wedding planning platform designed to connect Couples (Customers), Vendors, and Administrators within one coordinated marketplace. Visitors can explore curated wedding services across six categories, filter by keyword, category, and location, sort listings by price, and submit validated booking requests on protected service detail pages.",
+      "The application runs on a decoupled architecture pairing a Next.js 16 (App Router), React 19, and TypeScript client with an Express.js 5 ES-module REST API backed by MongoDB. Authentication combines Better Auth (email/password and Google OAuth with role preservation) and remote JWKS JWT verification via jose, while vendor service limits, admin moderation, and $49/month Stripe Premium subscriptions are enforced server-side with signed webhooks.",
+    ],
+    problem:
+      "Wedding planning often relies on fragmented vendor listings, opaque pricing, and informal inquiries that leave room for unmoderated services, double-booked event dates, or self-booking conflicts. Multi-role marketplaces also require strict server-side authorization across Customers, Vendors, and Admins alongside verified payment lifecycles for paid vendor memberships.",
+    features: [
+      "Public service marketplace with keyword search, category and location filters, and Low-to-High / High-to-Low price sorting",
+      "Protected service detail pages with multi-image galleries, transparent pricing, vendor details, and booking inquiry forms",
+      "Booking validation blocking self-bookings, non-customer requests, paused/unapproved listings, past dates, and duplicate active dates",
+      "Better Auth email/password and Google OAuth authentication with role preservation and ImgBB profile photo uploads",
+      "Three role-based dashboards (Customer, Vendor, Admin) protected by Better Auth sessions and remote JWKS JWT verification",
+      "Vendor workspace with 3-service Free tier cap, availability toggles, booking accept/reject actions, and studio name syncing",
+      "Stripe Checkout monthly Premium vendor plan ($49/month) with webhook verification, period-end cancellation, and auto-downgrade",
+      "Admin moderation console with user search/blocking, session invalidation, service review and CSV export, and Total Revenue ledger",
+      "Responsive layout across mobile, tablet, and desktop viewports with Framer Motion reveal transitions",
+    ],
+    challenges: [
+      {
+        title: "Cross-service JWKS JWT verification & role-based access control",
+        description:
+          "Authentication lives in Better Auth on the Next.js client, while marketplace resources are served by the Express.js 5 backend. Every protected API call verifies Bearer JWTs against Better Auth's remote /api/auth/jwks endpoint using jose, enforces server-side roles (customer, vendor, admin), and rejects blocked accounts while invalidating active sessions whenever an admin blocks a user or updates a role.",
+      },
+      {
+        title: "Multi-condition booking rules & conflict prevention",
+        description:
+          "Before persisting an inquiry, the Express booking endpoint verifies that the listing is approved and available, ensures the requester has the customer role, blocks vendors from booking their own services, rejects past event dates, and prevents duplicate active bookings for the same service and date.",
+      },
+      {
+        title: "Verified Stripe monthly subscriptions & webhook sync",
+        description:
+          "Instead of trusting client-side checkout redirects, Premium upgrades ($49/month) record pending checkout attempts and verify cryptographic stripe-signature headers on POST /api/webhooks/stripe across checkout.session.completed, checkout.session.expired, customer.subscription.updated, and customer.subscription.deleted events. Live subscription checks also auto-downgrade expired memberships and support period-end cancellation.",
+      },
+      {
+        title: "Free-tier service caps & vendor profile synchronization",
+        description:
+          "Free vendors are limited to three non-rejected listings server-side, while Premium vendors unlock unlimited services and priority sorting. Profile endpoints allow updating display names, ImgBB avatars, and Vendor studio names—syncing studio changes across existing service listings—while rejecting self-updates to role or subscriptionPlan.",
+      },
+    ],
+    improvements: [
+      "Add automated email notifications for booking confirmations, rejections, and upcoming subscription renewals.",
+      "Introduce verified couple reviews and an interactive vendor availability calendar on service detail pages.",
+      "Add automated integration tests covering booking validation rules, role guards, and Stripe webhook handlers.",
+      "Implement server-side cursor pagination and API rate limiting as the verified vendor catalog grows.",
+    ],
+    limitation:
+      "Service discovery, validated bookings, authentication, and Stripe subscription workflows require live connectivity to the deployed Express API on Vercel, MongoDB Atlas, ImgBB, and Stripe (configured in Test Mode).",
+  },
   {
     slug: "book-nook",
     name: "Book Nook",

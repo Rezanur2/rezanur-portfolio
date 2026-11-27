@@ -102,7 +102,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.5,
             }}
           >
-            React · Next.js · TypeScript · Node.js — five projects with
+            React · Next.js · TypeScript · Node.js — six projects with
             live demos and public source code.
           </div>
         </div>
@@ -116,17 +116,17 @@ export default function OpenGraphImage() {
             paddingTop: 24,
           }}
         >
-          <div style={{ display: "flex", gap: 10 }}>
+          <div style={{ display: "flex", gap: 8 }}>
             {projects.map((project) => (
               <div
                 key={project.slug}
                 style={{
                   display: "flex",
-                  padding: "8px 14px",
+                  padding: "7px 12px",
                   borderRadius: 10,
                   border: "1px solid #e2e8f0",
                   background: "#ffffff",
-                  fontSize: 15,
+                  fontSize: 14,
                   color: "#0b1220",
                 }}
               >

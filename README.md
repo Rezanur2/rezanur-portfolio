@@ -2,14 +2,15 @@
 
 A modern, responsive, and accessible personal portfolio for a Junior Full-Stack Web Developer. Built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, and **Lucide React**.
 
-The site presents five projects with authentic screenshots and previews, honest feature descriptions, problem-solving breakdowns, and direct links to both live demos and GitHub repositories.
+The site presents six projects with authentic screenshots and previews, honest feature descriptions, problem-solving breakdowns, and direct links to both live demos and GitHub repositories.
 
 ---
 
 ## 🌟 Highlights & Features
 
 - **Responsive Single-Page Layout**: Smooth scroll navigation across Home, About, Skills, Education, Projects, and Contact sections.
-- **Five In-Depth Project Case Studies**:
+- **Six In-Depth Project Case Studies**:
+  - [`/projects/wedplan`](file:///c:/Durbar/portfolio-design-with-ai/rezanur-portfolio/src/data/projects.ts) — Full-stack role-based wedding planning platform with service discovery, validated booking workflows, Better Auth JWKS JWT verification, and Stripe monthly Premium subscriptions.
   - [`/projects/book-nook`](file:///c:/Durbar/portfolio-design-with-ai/rezanur-portfolio/src/data/projects.ts) — Full-stack library management platform with dynamic borrowing, inventory updates, and Better-Auth JWT token verification.
   - [`/projects/bazar-dor`](file:///c:/Durbar/portfolio-design-with-ai/rezanur-portfolio/src/data/projects.ts) — Daily commodity market tracker with dynamic filtering and crowd-sourced reporting.
   - [`/projects/bangla-news-24`](file:///c:/Durbar/portfolio-design-with-ai/rezanur-portfolio/src/data/projects.ts) — Curated Bangla news aggregator with categorical feeds and responsive reading mode.
@@ -64,6 +65,7 @@ rezanur-portfolio/
 │       ├── favicon.png         # Web app icon
 │       ├── Rezanur.jpg         # Profile portrait photo
 │       └── projects/           # High-resolution project screenshots
+│           ├── wedplan.png
 │           ├── book-nook.png
 │           ├── bazar-dor.png
 │           ├── bangla-news-24.png

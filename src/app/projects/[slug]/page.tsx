@@ -404,6 +404,18 @@ async function ProjectContent({ params }: ProjectPageProps) {
                   <ArrowUpRight aria-hidden="true" className="size-3.5" />
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
+                {project.liveApiUrl ? (
+                  <a
+                    href={project.liveApiUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-10 items-center justify-between gap-2 text-xs font-semibold text-foreground transition-colors hover:text-accent"
+                  >
+                    Live API server
+                    <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                ) : null}
                 <a
                   href={project.githubUrl}
                   target="_blank"
